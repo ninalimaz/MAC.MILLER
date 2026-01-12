@@ -1,0 +1,499 @@
+/* 
+  WD101 — Exercício 2
+  Autor: Estudante
+  Data: 2025
+*/
+
+/* Reset + box model seguro */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base tipográfica mobile-first */
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #ffffff;
+  background: hsl(241, 100%, 50%);
+  min-width: 320px;
+}
+
+/* Estrutura principal */
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Mobile-first header */
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+}
+
+header h1 {
+  white-space: nowrap;
+}
+
+/* Títulos */
+h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+h2 + p {
+  margin-top: 1rem;
+}
+
+#contacts {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+/* Parágrafos */
+p {
+  margin-bottom: 0.75em;
+}
+
+/* Mobile: menu empilhado (temporário) */
+nav ul {
+  list-style: none;
+}
+
+nav li {
+  padding: 0;
+}
+
+
+nav a {
+  color: hsl(241, 100%, 50%);
+  text-decoration: none;
+}
+
+/* Secções */
+section {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+/* Listas em secções */
+section ul {
+  margin: 0.75em 0;
+  padding-left: 1.4em;
+}
+
+section li {
+  margin: 0.5em 0;
+}
+
+/* Área principal */
+main {
+  min-height: 40vh;
+}
+
+/* Rodapé */
+footer {
+  font-size: 0.875rem;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top: 1px solid #ccc;
+  margin-top: 3rem;
+}
+
+/* ===== EX3: Media & Box Model ===== */
+
+/* Media responsivo */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* Demonstração do box model */
+figure {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin-bottom: 3rem;
+}
+
+/* Estados de links (acessibilidade básica) */
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Media Query (desktop) */
+@media (min-width: 960px) {
+      body {
+    font-size: 1.5rem;
+  }
+
+  header,
+  main,
+  footer {
+    max-width: 960px;
+  }
+
+  header {
+    position: static;
+  }
+
+  nav {
+    display: block;
+    position: static;
+    padding: 0;
+    border: none;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* Melhor conforto de leitura em mobile */
+@media (max-width: 600px) {
+  main {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* ===== Menu dropdown mobile (CSS puro) ===== */
+
+/* Esconder o checkbox */
+#menu-toggle {
+  display: none;
+}
+
+/* Botão Menu */
+.menu-toggle {
+  cursor: pointer;
+  border: none;
+  padding: 0.20rem 0.55rem;
+  font-size: 1rem;
+  background: none;
+}
+
+/* Mobile: menu fechado por defeito */
+nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #ffffff;
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+
+/* Mobile: menu aberto quando checkbox ativo */
+#menu-toggle:checked + .menu-toggle + nav {
+  display: block;
+}
+
+/* ===== FIX FINAL DESKTOP NAV ===== */
+@media (min-width: 768px) {
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  nav {
+    display: block;
+    position: static;
+    border: none;
+    padding: 0;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+/* Desktop: ainda maior */
+@media (min-width: 960px) {
+  figure + h2 {
+    font-size: 2.5rem;
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Desktop: igualar Work e Impact ao Biography */
+@media (min-width: 960px) {
+  #Work h2,
+  #Impact h2 {
+    font-size: 2.5rem;
+  }
+}
+
+#Impact {
+  margin-bottom: 4.5rem;
+}
+
+#Contacts {
+  margin-bottom: 4.5rem;
+}
+
+/* Fonte dos títulos — Instrument Serif */
+h1,
+h2 {
+  font-family: "Instrument Serif", serif;
+}
+
+/* Ajuste de tamanho para Instrument Serif */
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 2.3rem;
+}
+
+/* Linha consistente por baixo de TODOS os títulos */
+h2 {
+  position: relative;
+  margin-bottom: 2rem; /* espaço até ao parágrafo */
+}
+
+/* Títulos com linha perfeitamente alinhada */
+h2 {
+  position: relative;
+  padding-bottom: 0.75rem; 
+  margin-bottom: 2rem;     
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: #ccc;
+}
+
+/* Links dos Contacts */
+#Contacts a {
+  color: #ffffff;          
+  text-decoration: none;  
+  font-weight: 500;
+}
+
+#Contacts a:hover {
+  color: #499eff;             /* cor ao passar o rato */
+  text-decoration: underline;
+}
+
+/* ===== NAV DESKTOP: fundo azul, sem moldura, texto branco ===== */
+@media (min-width: 960px) {
+  nav {
+    background: transparent;
+    border: none;
+  }
+
+  nav a {
+    color: #ffffff;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+}
+
+/*-----Media Page-------*/
+
+.media-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.media-grid img {
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 4 /3;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 4rem auto;
+}
+
+.media-nav {
+  width:100%;
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .media-nav {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-right: 0;
+  }
+}
+
+.media-nav .home-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.media-nav .home-link:hover {
+  text-decoration: underline;
+}
+
+.media-grid { 
+  margin-top: 4rem; 
+}
+
+body:has(.media-grid) nav { 
+  background: transparent; 
+  padding: 0; 
+  border: none; 
+}
+
+body:has(.media-grid) header { 
+  margin-bottom: 0;
+}
+
+body:has(.media-grid) header { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  pointer-events: none;  
+}
+
+body:has(.media-grid) nav { 
+  position: relative; 
+  max-width: 800px; 
+  margin: 0 auto; 
+  padding-top: 1.5rem; 
+  pointer-events: auto;
+}
+
+body:has(.media-grid) nav { 
+  max-width: 800px; 
+  margin: 0 auto; 
+  padding-top: 1.5rem; 
+  display: flex; 
+  justify-content: flex-end; 
+}
+
+body:has(.media-grid) nav a { 
+  font-weight: 400; 
+  color: #ffffff; 
+  text-decoration: none; 
+}
+
+/* Work — links com a mesma formatação dos Contacts */
+#Work a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+#Work a:hover {
+  color: #499eff;
+  text-decoration: underline;
+}
+
+/* ===== Alinhar Menu com a moldura da imagem (mobile) ===== */
+
+@media (max-width: 800px) {
+  header {
+    padding-left: 1rem;
+    padding-right: 0.75rem;
+  }
+
+  .menu-toggle {
+    margin-right: 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
